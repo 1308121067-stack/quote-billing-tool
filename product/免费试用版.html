@@ -24,6 +24,12 @@
     border-radius:6px;padding:7px 9px;width:100%}
   input:focus,select:focus,textarea:focus{outline:2px solid #99f6e4;border-color:#5eead4}
   table{width:100%;border-collapse:collapse}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .only-mobile{display:none}
+  @media screen and (max-width:700px){
+    table{min-width:820px}
+    .only-mobile{display:block;margin:8px 0 0}
+  }
   th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:middle;font-size:13px}
   th{font-size:12px;color:var(--sub);font-weight:600;background:#fafafa}
   td input{padding:5px 7px}
@@ -122,6 +128,7 @@
   </div>
 
   <div class="card">
+    <div class="tw">
     <table>
       <thead>
         <tr>
@@ -137,6 +144,8 @@
       </thead>
       <tbody id="items"></tbody>
     </table>
+    </div>
+    <p class="hint only-mobile">手机上明细表可以左右滑动查看和填写，打印用电脑更整齐。</p>
     <div class="toolbar" style="margin-top:10px">
       <button id="btnAdd" class="ghost noprint">+ 添加一行</button>
       <span class="hint">数量 × 单价 × (1 − 折扣%) = 金额，自动计算<span id="rowHint"></span></span>
