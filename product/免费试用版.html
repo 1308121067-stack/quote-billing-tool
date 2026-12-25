@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>报价单 · 对账单 一页工具（免费精简版）</title>
+<style>
+  :root{
+    --ink:#1f2430; --sub:#6b7280; --line:#e5e7eb; --bg:#f6f7f9;
+    --brand:#0f766e; --brand-2:#115e59; --warn:#b45309; --danger:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 80px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  h1{font-size:19px;margin:0;letter-spacing:.5px}
+  h1 small{display:block;font-size:12px;color:var(--sub);font-weight:400;letter-spacing:0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .field{flex:1 1 180px;display:flex;flex-direction:column;gap:4px}
+  label{font-size:12px;color:var(--sub)}
+  input,select,textarea{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);
+    border-radius:6px;padding:7px 9px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid #99f6e4;border-color:#5eead4}
+  table{width:100%;border-collapse:collapse}
+  th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:middle;font-size:13px}
+  th{font-size:12px;color:var(--sub);font-weight:600;background:#fafafa}
+  td input{padding:5px 7px}
+  .num{text-align:right}
+  .del{border:0;background:transparent;color:var(--danger);cursor:pointer;font-size:13px;white-space:nowrap}
+  td:last-child{white-space:nowrap}
+  button{font:inherit;cursor:pointer;border-radius:7px;border:1px solid var(--line);background:#fff;padding:8px 14px}
+  button:hover{background:#f3f4f6}
+  button[disabled]{opacity:.45;cursor:not-allowed}
+  .primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .primary:hover{background:var(--brand-2)}
+  .ghost{border-style:dashed}
+  .sum{display:flex;justify-content:flex-end;gap:28px;flex-wrap:wrap;margin-top:10px}
+  .sum div{min-width:120px;text-align:right}
+  .sum span{display:block;font-size:12px;color:var(--sub)}
+  .sum b{font-size:16px}
+  .total b{font-size:22px;color:var(--brand)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+  .hint{font-size:12px;color:var(--sub)}
+  .tip{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:10px 12px;font-size:13px;color:#065f46;margin-bottom:14px}
+  .tip b{color:#065f46}
+  .up{background:#fffdf5;border:1px solid #fde68a;border-radius:8px;padding:12px 14px;font-size:13px;color:#78350f;margin-bottom:14px}
+  .up ul{margin:6px 0 0;padding-left:18px}
+  .up li{margin:3px 0}
+  @media print{
+    body{background:#fff}
+    .noprint{display:none!important}
+    .card{border:0;padding:0;margin:0 0 10px}
+    .wrap{max-width:none;padding:0}
+    input,select{border:0;padding:0;background:#fff!important}
+    th{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="noprint">
+    <h1>报价单 · 对账单 一页工具<small>免费精简版 · 离线单文件 · 不联网、不上传</small></h1>
+    <div class="toolbar">
+      <button id="btnNew" class="ghost">清空重填</button>
+      <button id="btnPrint" class="primary">打印 / 存 PDF</button>
+    </div>
+  </header>
+
+  <div class="tip noprint">
+    <b>这一版不要钱，也不收集任何信息。</b>填完直接打印或存 PDF，纸张、抬头、明细都是你自己的。
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="field" style="flex:0 1 150px">
+        <label>单据类型</label>
+        <select id="docType">
+          <option value="报价单">报价单</option>
+          <option value="对账单">对账单</option>
+        </select>
+      </div>
+      <div class="field" style="flex:0 1 190px">
+        <label>单号</label>
+        <input id="docNo" placeholder="可留空">
+      </div>
+      <div class="field" style="flex:0 1 160px">
+        <label>日期</label>
+        <input id="docDate" type="date">
+      </div>
+      <div class="field" style="flex:0 1 160px">
+        <label>有效期 / 账期</label>
+        <input id="due" placeholder="如：15 天内结清">
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="field">
+        <label>客户名称</label>
+        <input id="custName" placeholder="公司或个人">
+      </div>
+      <div class="field" style="flex:0 1 160px">
+        <label>联系人</label>
+        <input id="custContact">
+      </div>
+      <div class="field" style="flex:0 1 180px">
+        <label>电话 / 微信</label>
+        <input id="custPhone">
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="field">
+        <label>我方名称（抬头）</label>
+        <input id="meName" placeholder="我的工作室 / 店铺名称">
+      </div>
+      <div class="field" style="flex:0 1 220px">
+        <label>收款说明（文字）</label>
+        <input id="payTo" placeholder="如：微信转账 / 对公账户">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:44px">#</th>
+          <th style="width:26%">项目 / 品名</th>
+          <th>规格 / 说明</th>
+          <th style="width:80px" class="num">数量</th>
+          <th style="width:100px" class="num">单价</th>
+          <th style="width:78px" class="num">折扣%</th>
+          <th style="width:110px" class="num">金额</th>
+          <th style="width:64px" class="noprint"></th>
+        </tr>
+      </thead>
+      <tbody id="items"></tbody>
+    </table>
+    <div class="toolbar" style="margin-top:10px">
+      <button id="btnAdd" class="ghost noprint">+ 添加一行</button>
+      <span class="hint">数量 × 单价 × (1 − 折扣%) = 金额，自动计算<span id="rowHint"></span></span>
+    </div>
+
+    <div class="row" style="margin-top:16px">
+      <div class="field" style="flex:0 1 170px">
+        <label>税率</label>
+        <select id="taxRate">
+          <option value="0">不涉税（0%）</option>
+          <option value="1">1%</option>
+          <option value="3">3%</option>
+          <option value="6">6%</option>
+          <option value="9">9%</option>
+          <option value="13">13%</option>
+        </select>
+      </div>
+      <div class="field" style="flex:0 1 170px">
+        <label>整单优惠（元）</label>
+        <input id="discount" type="number" step="0.01" value="0">
+      </div>
+      <div class="field" style="flex:0 1 170px">
+        <label>已收金额（元）</label>
+        <input id="paid" type="number" step="0.01" value="0">
+      </div>
+      <div class="field">
+        <label>备注</label>
+        <input id="note" placeholder="工期、交付内容等">
+      </div>
+    </div>
+
+    <div class="sum">
+      <div><span>小计</span><b id="sSubtotal">0.00</b></div>
+      <div><span>优惠</span><b id="sDiscount">0.00</b></div>
+      <div><span>税额</span><b id="sTax">0.00</b></div>
+      <div class="total"><span>应收合计</span><b id="sTotal">0.00</b></div>
+      <div><span>尚欠</span><b id="sDue">0.00</b></div>
+    </div>
+  </div>
+
+  <div class="up noprint">
+    <strong>免费版到这里为止：能开单、能算账、能打印，最多 5 行明细，关掉页面内容就不保留。</strong>
+    <ul>
+      <li>不保存历史单据——想留底，打印或存 PDF</li>
+      <li>不导出 CSV，不做欠款台账汇总</li>
+    </ul>
+    <p style="margin:8px 0 0">完整版是同一个单文件，另外多了：历史单据台账（欠款标黄、已结清标绿、未收合计）、一键导出 CSV（Excel 直接打开不乱码）、明细行不限条数、两套打印版式。</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var MAX_ROWS = 5;
+  var $ = function(id){ return document.getElementById(id); };
+  var money = function(n){ return (Math.round((n||0)*100)/100).toFixed(2); };
+  var today = new Date();
+  var pad = function(n){ return n<10 ? "0"+n : ""+n; };
+  var dateStr = today.getFullYear()+"-"+pad(today.getMonth()+1)+"-"+pad(today.getDate());
+
+  function addRow(){
+    if($("items").children.length >= MAX_ROWS) return;
+    var tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td class="idx"></td>' +
+      '<td><input class="c-name" placeholder="设计费 / 主材 / 服务"></td>' +
+      '<td><input class="c-spec" placeholder="规格、数量单位、说明"></td>' +
+      '<td><input class="c-qty num" type="number" step="0.01" min="0" value="1"></td>' +
+      '<td><input class="c-price num" type="number" step="0.01" min="0" value="0"></td>' +
+      '<td><input class="c-disc num" type="number" step="0.01" min="0" max="100" value="0"></td>' +
+      '<td class="num c-amt">0.00</td>' +
+      '<td class="noprint"><button class="del" title="删除该行">删除</button></td>';
+    $("items").appendChild(tr);
+    tr.querySelector(".del").addEventListener("click", function(){
+      tr.remove();
+      if(!$("items").children.length) addRow();
+      calc();
+    });
+    tr.querySelectorAll("input").forEach(function(inp){ inp.addEventListener("input", calc); });
+    calc();
+  }
+
+  function calc(){
+    var list = Array.prototype.slice.call($("items").children), subtotal = 0;
+    list.forEach(function(tr, i){
+      var qty = parseFloat(tr.querySelector(".c-qty").value) || 0;
+      var price = parseFloat(tr.querySelector(".c-price").value) || 0;
+      var disc = parseFloat(tr.querySelector(".c-disc").value) || 0;
+      var amt = qty * price * (1 - Math.min(Math.max(disc,0),100)/100);
+      tr.querySelector(".c-amt").textContent = money(amt);
+      tr.querySelector(".idx").textContent = i + 1;
+      subtotal += amt;
+    });
+    var disc2 = parseFloat($("discount").value) || 0;
+    var rate = parseFloat($("taxRate").value) || 0;
+    var base = Math.max(subtotal - disc2, 0);
+    var tax = base * rate / 100;
+    var total = base + tax;
+    var paid = parseFloat($("paid").value) || 0;
+    $("sSubtotal").textContent = money(subtotal);
+    $("sDiscount").textContent = money(disc2);
+    $("sTax").textContent = money(tax);
+    $("sTotal").textContent = money(total);
+    $("sDue").textContent = money(Math.max(total - paid, 0));
+    var rest = MAX_ROWS - list.length;
+    $("rowHint").textContent = rest > 0 ? "｜还能加 " + rest + " 行" : "｜免费版最多 5 行";
+    $("btnAdd").disabled = rest <= 0;
+  }
+
+  function reset(){
+    $("docType").value = "报价单";
+    $("docNo").value = "";
+    $("docDate").value = dateStr;
+    ["due","custName","custContact","custPhone","meName","payTo","note"].forEach(function(k){ $(k).value = ""; });
+    $("taxRate").value = "0";
+    $("discount").value = 0;
+    $("paid").value = 0;
+    $("items").innerHTML = "";
+    addRow(); addRow(); addRow();
+    calc();
+  }
+
+  $("btnAdd").addEventListener("click", function(){ addRow(); calc(); });
+  $("btnNew").addEventListener("click", function(){
+    if(confirm("清空当前填写的内容？（免费版本来就不保存，清空后无法找回）")) reset();
+  });
+  $("btnPrint").addEventListener("click", function(){ window.print(); });
+  ["discount","paid","taxRate"].forEach(function(id){
+    $(id).addEventListener("input", calc);
+    $(id).addEventListener("change", calc);
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>
