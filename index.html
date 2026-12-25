@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报价单·对账单小工具｜小微商户用一个网页开单、算账、打印</title>
+<meta name="description" content="单文件网页工具：填明细、自动算优惠与税费与已收尚欠，A4 打印或存 PDF，离线可用、不注册。免费版最多 5 行明细、关掉即清空；完整版另有历史单据台账、欠款标黄、导出 CSV。">
+<meta property="og:title" content="报价单·对账单小工具">
+<meta property="og:description" content="小微商户开单算账用一个网页搞定：自动算优惠与税费，A4 打印，离线可用。历史台账与导出 CSV 属完整版。">
+<meta property="og:image" content="images/free.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<style>
+  :root{
+    --ink:#1b1a17; --sub:#6b6558; --line:#e8e2d6; --bg:#fbf8f2;
+    --brand:#e2661d; --brand-dark:#b84f10; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  a{color:var(--brand-dark)}
+  header{padding:26px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+  .brand span{width:26px;height:26px;border-radius:8px;background:var(--brand);display:inline-block}
+  .hero{padding:34px 0 20px}
+  .kicker{color:var(--brand-dark);font-weight:700;font-size:14px;letter-spacing:.14em}
+  h1{font-size:40px;line-height:1.2;margin:14px 0 16px;letter-spacing:-.01em}
+  .lede{font-size:18px;color:var(--sub);max-width:36em;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:700;text-decoration:none;
+    background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(226,102,29,.24)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .note{font-size:13px;color:var(--sub);margin-top:12px}
+  section{padding:38px 0;border-top:1px solid var(--line)}
+  h2{font-size:22px;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p{margin:0;color:var(--sub);font-size:14px;line-height:1.7}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .shots figure{margin:0}
+  .shots img{width:100%;border:1px solid var(--line);border-radius:12px;display:block;background:#fff}
+  .shots figcaption{font-size:13px;color:var(--sub);line-height:1.6;margin-top:8px}
+  .shots figcaption b{color:var(--ink)}
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .price .main{background:#fff;border:2px solid var(--brand);border-radius:16px;padding:24px}
+  .amount{font-size:38px;font-weight:800;letter-spacing:-.02em}
+  .amount small{font-size:15px;font-weight:500;color:var(--sub)}
+  ul{margin:12px 0 0;padding-left:20px;color:var(--sub);font-size:14px}
+  li{margin:6px 0}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--sub);margin:10px 0 0;font-size:14px}
+  footer{padding:34px 0 60px;color:var(--sub);font-size:13px;border-top:1px solid var(--line)}
+  @media (max-width:720px){
+    h1{font-size:30px} .grid,.shots,.price{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand"><span></span>报价单·对账单小工具</div>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">给小微商户的开单工具</div>
+    <h1>一个网页，<br>开单、算账、打印</h1>
+    <p class="lede">不用装软件、不用注册账号。填入商品和价格，优惠、税费、已收、尚欠自动算好，A4 直接打印。想留底，完整版还能把单据存成历史台账，看得出哪张还没结清，也能导出 CSV。</p>
+    <div class="cta">
+      <a class="btn" href="product/免费试用版.html">免费用（马上开单）</a>
+      <a class="btn ghost" href="#buy">完整版多了什么</a>
+    </div>
+    <p class="note">单文件、离线可用，不联网、不上传。免费版关掉页面内容就清空（想留底请打印或存 PDF）；完整版的单据存在你自己电脑的浏览器里，同样不上传任何服务器。</p>
+  </div>
+
+  <section>
+    <h2>它替你做的三件事</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>两个模板，填完就打印</h3>
+        <p>报价单、对账单两个模板。明细行随手加，单价、数量、行折扣自动出行金额。</p>
+      </div>
+      <div class="card">
+        <h3>优惠税费自动算</h3>
+        <p>整单优惠、税率、已收金额依次扣减，应收与尚欠实时显示，不用再按计算器核对。</p>
+      </div>
+      <div class="card">
+        <h3>谁没结清，一眼看到（完整版）</h3>
+        <p>历史区显示"共 N 张、未收合计 X 元"，欠款标黄、已结清标绿，哪张拖着不结一眼看到。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>界面长这样</h2>
+    <div class="shots">
+      <figure>
+        <img src="images/free.png" alt="免费精简版界面：只有清空重填与打印/存 PDF 两个按钮，表格 3 行明细，无历史单据">
+        <figcaption><b>免费版</b>：开单、算账、打印/存 PDF，明细最多 5 行，没有历史台账、不导出 CSV。</figcaption>
+      </figure>
+      <figure>
+        <img src="images/history.png" alt="完整版界面：顶部有保存到本机、导出 CSV 按钮，下方为本机历史单据台账，欠款标黄、已结清标绿">
+        <figcaption><b>完整版</b>：多出保存到本机、本机历史单据台账（欠款标黄、已结清标绿、未收合计）与导出 CSV。</figcaption>
+      </figure>
+    </div>
+    <p class="note">两张都是真实界面截图；客户名、人名是虚构示例，电话已打码。</p>
+  </section>
+
+  <section id="buy">
+    <h2>完整版：多了什么、多少钱</h2>
+    <div class="price">
+      <div class="main">
+        <div class="amount">¥29.9 <small>／一次买断</small></div>
+        <ul>
+          <li>完整版单文件，双击即用，不限制开单张数</li>
+          <li>历史单据台账：共 N 张、未收合计自动汇总，欠款标黄、已结清标绿</li>
+          <li>导出 CSV（带 BOM，Excel 打开不乱码）</li>
+          <li>明细行不限条数；含报价单 + 对账单两套打印版式</li>
+          <li>交付后 30 天内答疑（怎么填、怎么改字段）</li>
+        </ul>
+        <div class="cta" style="margin-top:18px">
+          <a class="btn ghost" href="product/免费试用版.html">先免费用，够用再买</a>
+        </div>
+        <p class="note">购买入口还在开通中，这一版页面只做展示，不放支付按钮、不收任何款。免费版已经能开单、算账、打印，可以先试。</p>
+      </div>
+      <div class="card">
+        <h3>先试再买</h3>
+        <p>免费版就能开单、算账、打印，最多 5 行明细，关掉页面内容不保留。完整版解决的是"单据要留底、要汇总欠款、要导出给别人"这三件事。</p>
+        <div class="cta" style="margin-top:14px">
+          <a class="btn ghost" href="product/免费试用版.html">打开免费版</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <details><summary>要不要联网？会不会把我的客户信息传走？</summary>
+      <p>不用联网，也不上传任何客户信息。完整版的单据存在你自己电脑浏览器的本机存储里，清理浏览器数据前导出 CSV 备份即可；免费版不保存、不导出 CSV，关掉页面内容就清空，想留底请打印或存 PDF。</p></details>
+    <details><summary>免费版和完整版差在哪？</summary>
+      <p>免费版能开单、算账、打印，最多 5 行明细，不保存也不导出。完整版多了历史单据台账（未收合计、欠款标黄、已结清标绿）、导出 CSV、明细行不限条数、两套打印版式。</p></details>
+    <details><summary>能改成我自己的抬头和字段吗？</summary>
+      <p>能。开票方名称、联系方式、收款说明都在页面上直接填；需要增删明细列等改动，在 30 天答疑期内帮你改。</p></details>
+    <details><summary>手机能用吗？</summary>
+      <p>能用，页面自适应，但录多行明细建议用电脑，打印也以电脑为准。</p></details>
+    <details><summary>支持退款吗？</summary>
+      <p>数字文件一经发送不退，但你可以先用免费版确认功能够用再买。</p></details>
+  </section>
+
+  <footer>
+    <p>报价单·对账单小工具 · 单文件网页版 · 离线运行，不收集任何信息；完整版单据存在你自己电脑的浏览器里</p>
+  </footer>
+
+</div>
+</body>
+</html>
